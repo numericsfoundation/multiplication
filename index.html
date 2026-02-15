@@ -1,0 +1,1169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Multiplication Facts Generator</title>
+
+<style>
+  body{
+    font-family: Arial, sans-serif;
+    margin: 0;
+    color:#111;
+    background:#fff;
+  }
+
+  .page{
+    padding: 26px 30px 40px 30px;
+  }
+
+  h1{
+    text-align:center;
+    margin: 6px 0 4px 0;
+    font-size: 34px;
+    font-weight: 700;
+  }
+
+  .subtitle{
+    text-align:center;
+    font-size: 14px;
+    max-width: 980px;
+    margin: 0 auto 18px auto;
+  }
+
+  .section{
+    border: 1px solid #999;
+    padding: 14px 12px 16px 12px;
+    margin: 0 auto 18px auto;
+    max-width: 1220px;
+  }
+
+  .sectionTitle{
+    text-align:center;
+    font-weight: 700;
+    margin: 2px 0 14px 0;
+  }
+
+  .selectLayout{
+    display:grid;
+    grid-template-columns: auto 320px;
+    gap: 22px;
+    align-items:start;
+    justify-content:center;
+  }
+
+  .gridPanel{
+    min-width: 520px;
+  }
+
+  .panelTitle{
+    text-align:center;
+    font-weight:700;
+    margin: 0 0 10px 0;
+  }
+
+  .gridWrap{
+    display:flex;
+    justify-content:center;
+    overflow-x:auto;
+    padding: 0 4px;
+  }
+
+  table{
+    border-collapse: separate;
+    border-spacing: 10px 8px;
+  }
+
+  th, td{
+    text-align:center;
+    vertical-align: middle;
+    padding: 0;
+  }
+
+  .corner{
+    width: 46px;
+    height: 28px;
+  }
+
+  .colHeader,
+  .rowHeader{
+    background:#111;
+    color:#fff;
+    border-radius:4px;
+    font-weight:700;
+    font-size:12px;
+    line-height:28px;
+    user-select:none;
+  }
+
+  .colHeader{ width:68px; height:28px; }
+  .rowHeader{ width:46px; height:28px; }
+
+  .cell{
+    width:68px;
+    height:28px;
+    border:1px solid #cfcfcf;
+    border-radius:4px;
+    font-size:12px;
+    line-height:28px;
+    cursor:pointer;
+    user-select:none;
+    background:#fff;
+  }
+
+  .cell.selected{
+    background:#1f3a8a;
+    color:#fff;
+    border-color:#1f3a8a;
+  }
+
+  .cell.levelSelected{
+    outline: 3px solid #111;
+    outline-offset: -3px;
+  }
+
+  .levelsBox{
+    border:1px solid #cfcfcf;
+    padding: 10px 10px 12px 10px;
+    border-radius:8px;
+    width: 320px;
+    box-sizing:border-box;
+  }
+
+  .levelsTitle{
+    font-weight:700;
+    text-align:left;
+    margin-bottom:10px;
+  }
+
+  .levelsSubtitle{
+    font-weight:700;
+    margin-top:12px;
+    margin-bottom:6px;
+    font-size:13px;
+  }
+
+  .levelRow{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    margin: 8px 0;
+    font-size:13px;
+  }
+
+  .levelRow input{
+    width: 16px;
+    height: 16px;
+    margin-top: 2px;
+  }
+
+  .buttonRow{
+    display:flex;
+    justify-content:center;
+    gap: 12px;
+    margin-top: 14px;
+    flex-wrap:wrap;
+  }
+
+  .btn{
+    padding:6px 14px;
+    border:1px solid #777;
+    background:#fff;
+    cursor:pointer;
+    border-radius:8px;
+    font-size:13px;
+  }
+
+  .modeRow{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top: 8px;
+  }
+
+  .modeBtn{
+    padding:10px 14px;
+    border:1px solid #777;
+    background:#fff;
+    cursor:pointer;
+    border-radius:12px;
+    font-size:14px;
+    min-width: 220px;
+  }
+
+  .modeBtn.active{
+    background:#111;
+    color:#fff;
+  }
+
+  .qTypeRow{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top: 10px;
+  }
+
+  .qTypeBtn{
+    min-width: 140px;
+    padding:8px 12px;
+    border:1px solid #777;
+    background:#fff;
+    cursor:pointer;
+    border-radius:12px;
+    font-size:13px;
+  }
+
+  .qTypeBtn.active{
+    background:#111;
+    color:#fff;
+  }
+
+  .designGrid{
+    display:grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    align-items:start;
+    justify-items:center;
+  }
+
+  .designCard{
+    width: 100%;
+    max-width: 360px;
+    border:1px solid #ddd;
+    border-radius:12px;
+    padding:12px;
+    box-sizing:border-box;
+    text-align:center;
+  }
+
+  .designCardTitle{
+    font-weight:700;
+    margin-bottom:10px;
+  }
+
+  .choiceRow{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+  }
+
+  .choice{
+    min-width:44px;
+    height:32px;
+    padding: 0 12px;
+    border:1px solid #777;
+    background:#fff;
+    cursor:pointer;
+    font-size:13px;
+    border-radius:10px;
+  }
+
+  .choice.active{
+    background:#111;
+    color:#fff;
+  }
+
+  .generateWrap{
+    text-align:center;
+    margin-top: 14px;
+  }
+
+  .generateBtn{
+    background:#c00;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    font-size:14px;
+    cursor:pointer;
+    border-radius:10px;
+  }
+
+  .hint{
+    font-size:12px;
+    margin-top:10px;
+    text-align:center;
+    max-width: 900px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.45;
+  }
+
+  .subCardTitle{
+    font-weight:700;
+    margin-top:14px;
+    margin-bottom:6px;
+    font-size:13px;
+  }
+
+  @media (max-width: 1100px){
+    .selectLayout{
+      grid-template-columns: 1fr;
+      justify-items:center;
+    }
+    .levelsBox{
+      width: min(520px, 100%);
+    }
+    .designGrid{
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<h1>Multiplication Facts Generator</h1>
+<div class="subtitle">
+Select multiplication facts, then generate printable practice sheets or flashcards.
+</div>
+
+<div class="section">
+  <div class="sectionTitle">Design</div>
+
+  <div class="modeRow">
+    <button class="modeBtn active" type="button" id="modePractice" onclick="setMode('practice')">Practice sheet</button>
+    <button class="modeBtn" type="button" id="modeFlash" onclick="setMode('flashcards')">Flashcards with answer backs</button>
+  </div>
+
+  <div class="qTypeRow">
+    <button class="qTypeBtn active" type="button" id="qtProduct" onclick="setQType('product')">Find product</button>
+    <button class="qTypeBtn" type="button" id="qtMissFactor1" onclick="setQType('missFactor1')">Missing first factor</button>
+    <button class="qTypeBtn" type="button" id="qtMissFactor2" onclick="setQType('missFactor2')">Missing second factor</button>
+  </div>
+
+  <div class="designGrid" style="margin-top:14px;">
+    <div class="designCard">
+      <div class="designCardTitle">Number of pages</div>
+      <div class="choiceRow" id="pageButtons">
+        <button class="choice active" type="button" onclick="setPages(1)">1</button>
+        <button class="choice" type="button" onclick="setPages(2)">2</button>
+        <button class="choice" type="button" onclick="setPages(3)">3</button>
+        <button class="choice" type="button" onclick="setPages(4)">4</button>
+        <button class="choice" type="button" onclick="setPages(5)">5</button>
+        <button class="choice" type="button" onclick="setPages(10)">10</button>
+      </div>
+
+      <div class="subCardTitle">Questions per page</div>
+      <div class="choiceRow" id="qppButtons">
+        <button class="choice" type="button" onclick="setQuestionsPerPage(12)">12</button>
+        <button class="choice" type="button" onclick="setQuestionsPerPage(18)">18</button>
+        <button class="choice" type="button" onclick="setQuestionsPerPage(24)">24</button>
+        <button class="choice active" type="button" onclick="setQuestionsPerPage(30)">30</button>
+      </div>
+
+      <div class="subCardTitle">Question pattern</div>
+      <div class="choiceRow" id="patternButtons">
+        <button class="choice active" type="button" onclick="setPattern('random')">Random mix</button>
+        <button class="choice" type="button" onclick="setPattern('threeeach')">3 repeats each</button>
+        <button class="choice" type="button" onclick="setPattern('oncerepeat')">One time repeated</button>
+      </div>
+    </div>
+
+    <div class="designCard">
+      <div class="designCardTitle">Generate</div>
+      <div class="generateWrap">
+        <button class="generateBtn" type="button" onclick="generate()">Generate</button>
+      </div>
+      <div class="hint" id="hint"></div>
+    </div>
+
+    <div class="designCard">
+      <div class="designCardTitle"></div>
+      <div class="hint">
+        For clean printing, open Print Preview, then More settings, then turn off Headers and footers.
+        For double sided flashcards, print double sided and flip on long edge.
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <div class="selectLayout">
+    <div class="gridPanel">
+      <div class="buttonRow">
+        <button class="btn" type="button" onclick="selectAll()">Select all</button>
+        <button class="btn" type="button" onclick="clearAll()">Clear all</button>
+      </div>
+
+      <div style="height:24px;"></div>
+
+      <div class="panelTitle">Multiplication Facts (0-12)</div>
+      <div class="gridWrap">
+        <table id="mulTable"></table>
+      </div>
+    </div>
+
+    <div class="levelsBox">
+      <div class="levelsTitle">Quick Select Levels</div>
+
+      <div class="levelsSubtitle">Skip Counting</div>
+      <label class="levelRow"><input type="checkbox" id="lvl1" onchange="toggleLevel('skip2', this.checked)"><span>Skip Counting by 2s</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl2" onchange="toggleLevel('skip3', this.checked)"><span>Skip Counting by 3s</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl3" onchange="toggleLevel('skip4', this.checked)"><span>Skip Counting by 4s</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl4" onchange="toggleLevel('skip5', this.checked)"><span>Skip Counting by 5s</span></label>
+
+      <div class="levelsSubtitle">Times Tables</div>
+      <label class="levelRow"><input type="checkbox" id="lvl5" onchange="toggleLevel('times2', this.checked)"><span>2 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl6" onchange="toggleLevel('times3', this.checked)"><span>3 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl7" onchange="toggleLevel('times4', this.checked)"><span>4 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl8" onchange="toggleLevel('times5', this.checked)"><span>5 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl9" onchange="toggleLevel('times6', this.checked)"><span>6 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl10" onchange="toggleLevel('times7', this.checked)"><span>7 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl11" onchange="toggleLevel('times8', this.checked)"><span>8 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl12" onchange="toggleLevel('times9', this.checked)"><span>9 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl13" onchange="toggleLevel('times10', this.checked)"><span>10 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl14" onchange="toggleLevel('times11', this.checked)"><span>11 Times Table</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl15" onchange="toggleLevel('times12', this.checked)"><span>12 Times Table</span></label>
+
+      <div class="levelsSubtitle">Mixed Levels</div>
+      <label class="levelRow"><input type="checkbox" id="lvl16" onchange="toggleLevel('mixed2to5', this.checked)"><span>All Facts 2-5</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl17" onchange="toggleLevel('mixed2to10', this.checked)"><span>All Facts 2-10</span></label>
+      <label class="levelRow"><input type="checkbox" id="lvl18" onchange="toggleLevel('mixed2to12', this.checked)"><span>All Facts 2-12</span></label>
+    </div>
+  </div>
+
+  <div class="buttonRow">
+    <button class="btn" type="button" onclick="selectAll()">Select all</button>
+    <button class="btn" type="button" onclick="clearAll()">Clear all</button>
+  </div>
+</div>
+
+</div>
+
+<script>
+const MAX_FACTOR = 12;
+
+const mulTable = document.getElementById("mulTable");
+const hint = document.getElementById("hint");
+
+let manualMul = new Set();
+
+let pageCount = 1;
+let mode = "practice";
+let qType = "product";
+let questionsPerPage = 30;
+let pattern = "random";
+
+const activeLevels = new Set();
+
+const mulCells = {};
+
+const LEVEL_NAMES = {
+  "skip2":"Skip Counting by 2s",
+  "skip3":"Skip Counting by 3s",
+  "skip4":"Skip Counting by 4s",
+  "skip5":"Skip Counting by 5s",
+
+  "times2":"2 Times Table",
+  "times3":"3 Times Table",
+  "times4":"4 Times Table",
+  "times5":"5 Times Table",
+  "times6":"6 Times Table",
+  "times7":"7 Times Table",
+  "times8":"8 Times Table",
+  "times9":"9 Times Table",
+  "times10":"10 Times Table",
+  "times11":"11 Times Table",
+  "times12":"12 Times Table",
+
+  "mixed2to5":"All Facts 2-5",
+  "mixed2to10":"All Facts 2-10",
+  "mixed2to12":"All Facts 2-12"
+};
+
+function k(a,b){ return a + "|" + b; }
+function parseKey(s){
+  const p = s.split("|");
+  return { a: parseInt(p[0],10), b: parseInt(p[1],10) };
+}
+
+function escapeHtml(s){
+  return String(s)
+    .replaceAll("&","&amp;")
+    .replaceAll("<","&lt;")
+    .replaceAll(">","&gt;")
+    .replaceAll('"',"&quot;")
+    .replaceAll("'","&#39;");
+}
+
+function selectedLevelsLine(){
+  if(activeLevels.size === 0) return "Manual selection";
+  const list = Array.from(activeLevels);
+
+  list.sort((a,b)=>{
+    const order = ["skip2","skip3","skip4","skip5","times2","times3","times4","times5","times6","times7","times8","times9","times10","times11","times12","mixed2to5","mixed2to10","mixed2to12"];
+    const aIdx = order.indexOf(a);
+    const bIdx = order.indexOf(b);
+    return aIdx - bIdx;
+  });
+
+  return list.map(id=>"Level " + id + " " + (LEVEL_NAMES[id] || "")).join(", ");
+}
+
+function buildMultiplicationTable(){
+  mulTable.innerHTML = "";
+
+  const hr = document.createElement("tr");
+  const corner = document.createElement("th");
+  corner.className = "corner";
+  hr.appendChild(corner);
+
+  for(let c=0;c<=MAX_FACTOR;c++){
+    const th = document.createElement("th");
+    th.className = "colHeader";
+    th.textContent = c;
+    hr.appendChild(th);
+  }
+  mulTable.appendChild(hr);
+
+  for(let r=0;r<=MAX_FACTOR;r++){
+    const tr = document.createElement("tr");
+
+    const rh = document.createElement("th");
+    rh.className = "rowHeader";
+    rh.textContent = r;
+    tr.appendChild(rh);
+
+    for(let c=0;c<=MAX_FACTOR;c++){
+      const td = document.createElement("td");
+      td.className = "cell";
+      td.textContent = r + " × " + c;
+
+      mulCells[k(r,c)] = td;
+
+      td.onclick = () => {
+        const key = k(r,c);
+        if(manualMul.has(key)) manualMul.delete(key);
+        else manualMul.add(key);
+        refreshSelections();
+      };
+
+      tr.appendChild(td);
+    }
+    mulTable.appendChild(tr);
+  }
+}
+
+function setMode(m){
+  mode = m;
+  document.getElementById("modePractice").classList.toggle("active", m === "practice");
+  document.getElementById("modeFlash").classList.toggle("active", m === "flashcards");
+  updateHint();
+}
+
+function setQType(qt){
+  qType = qt;
+  document.getElementById("qtProduct").classList.toggle("active", qt === "product");
+  document.getElementById("qtMissFactor1").classList.toggle("active", qt === "missFactor1");
+  document.getElementById("qtMissFactor2").classList.toggle("active", qt === "missFactor2");
+  updateHint();
+}
+
+function setPages(n){
+  pageCount = n;
+  document.querySelectorAll("#pageButtons .choice").forEach(b=>b.classList.remove("active"));
+  Array.from(document.querySelectorAll("#pageButtons .choice")).forEach(btn=>{
+    if(parseInt(btn.textContent,10) === n) btn.classList.add("active");
+  });
+}
+
+function setQuestionsPerPage(n){
+  if(n !== 12 && n !== 18 && n !== 24 && n !== 30) n = 30;
+  questionsPerPage = n;
+
+  document.querySelectorAll("#qppButtons .choice").forEach(b=>b.classList.remove("active"));
+  Array.from(document.querySelectorAll("#qppButtons .choice")).forEach(btn=>{
+    if(parseInt(btn.textContent,10) === n) btn.classList.add("active");
+  });
+
+  updateHint();
+}
+
+function setPattern(p){
+  pattern = p;
+  document.querySelectorAll("#patternButtons .choice").forEach(b=>b.classList.remove("active"));
+  Array.from(document.querySelectorAll("#patternButtons .choice")).forEach(btn=>{
+    const btnPattern = btn.textContent.includes("3 repeats") ? "threeeach" : 
+                       btn.textContent.includes("One time") ? "oncerepeat" : "random";
+    if(btnPattern === p) btn.classList.add("active");
+  });
+}
+
+function updateHint(){
+  if(mode === "practice"){
+    const rowsPerCol = Math.floor(questionsPerPage / 3);
+    hint.textContent = "Practice sheets include " + questionsPerPage + " questions per sheet arranged in 3 columns of " + rowsPerCol + ".";
+  }else{
+    hint.textContent = "Flashcards include 10 cards per sheet plus a matching answer back sheet.";
+  }
+}
+
+function levelFacts(level){
+  const mul = [];
+
+  if(level === "skip2"){
+    for(let i=0;i<=12;i++){
+      mul.push([2, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip3"){
+    for(let i=0;i<=12;i++){
+      mul.push([3, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip4"){
+    for(let i=0;i<=12;i++){
+      mul.push([4, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip5"){
+    for(let i=0;i<=12;i++){
+      mul.push([5, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times2"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([2, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times3"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([3, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times4"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([4, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times5"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([5, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times6"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([6, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times7"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([7, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times8"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([8, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times9"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([9, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times10"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([10, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times11"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([11, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "times12"){
+    for(let i=0;i<=MAX_FACTOR;i++){
+      mul.push([12, i]);
+    }
+    return { mul };
+  }
+
+  if(level === "mixed2to5"){
+    for(let a=2;a<=5;a++){
+      for(let b=0;b<=MAX_FACTOR;b++){
+        mul.push([a, b]);
+      }
+    }
+    return { mul };
+  }
+
+  if(level === "mixed2to10"){
+    for(let a=2;a<=10;a++){
+      for(let b=0;b<=MAX_FACTOR;b++){
+        mul.push([a, b]);
+      }
+    }
+    return { mul };
+  }
+
+  if(level === "mixed2to12"){
+    for(let a=2;a<=MAX_FACTOR;a++){
+      for(let b=0;b<=MAX_FACTOR;b++){
+        mul.push([a, b]);
+      }
+    }
+    return { mul };
+  }
+
+  return { mul:[] };
+}
+
+function getLevelSets(){
+  const levelMul = new Set();
+
+  activeLevels.forEach(level=>{
+    const f = levelFacts(level);
+    f.mul.forEach(([a,b])=>levelMul.add(k(a,b)));
+  });
+
+  return { levelMul };
+}
+
+function refreshSelections(){
+  const { levelMul } = getLevelSets();
+  const unionMul = new Set([...manualMul, ...levelMul]);
+
+  for(let a=0;a<=MAX_FACTOR;a++){
+    for(let b=0;b<=MAX_FACTOR;b++){
+      const key = a + "|" + b;
+      const mulCell = mulCells[key];
+      if(mulCell){
+        mulCell.classList.toggle("selected", unionMul.has(key));
+        mulCell.classList.toggle("levelSelected", levelMul.has(key));
+      }
+    }
+  }
+}
+
+function toggleLevel(level, on){
+  if(on) activeLevels.add(level);
+  else activeLevels.delete(level);
+
+  refreshSelections();
+}
+
+function selectAll(){
+  for(let a=0;a<=MAX_FACTOR;a++){
+    for(let b=0;b<=MAX_FACTOR;b++) manualMul.add(k(a,b));
+  }
+  refreshSelections();
+}
+
+function clearAll(){
+  manualMul.clear();
+  activeLevels.clear();
+
+  [
+    "lvl1","lvl2","lvl3","lvl4",
+    "lvl5","lvl6","lvl7","lvl8","lvl9","lvl10","lvl11","lvl12","lvl13","lvl14","lvl15",
+    "lvl16","lvl17","lvl18"
+  ].forEach(id=>{
+    const el = document.getElementById(id);
+    if(el) el.checked = false;
+  });
+
+  refreshSelections();
+}
+
+function getPool(){
+  const { levelMul } = getLevelSets();
+  const unionMul = new Set([...manualMul, ...levelMul]);
+
+  const pool = [];
+
+  unionMul.forEach(s=>{
+    const p = parseKey(s);
+    pool.push({ a:p.a, b:p.b });
+  });
+
+  return pool;
+}
+
+function pickFrom(pool){
+  return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function valAnswer(item){
+  return item.a * item.b;
+}
+
+function blankInline(){
+  return "____";
+}
+
+function fmtQuestion(item){
+  const a = item.a;
+  const b = item.b;
+  const p = a * b;
+
+  if(qType === "product") return { text: a + " × " + b + " = ", needsLine: true };
+  if(qType === "missFactor1") return { text: blankInline() + " × " + b + " = " + p, needsLine: false };
+  if(qType === "missFactor2") return { text: a + " × " + blankInline() + " = " + p, needsLine: false };
+  return { text: a + " × " + b + " = ", needsLine: true };
+}
+
+function generateQuestions(pool){
+  const questions = [];
+  
+  if(pattern === "random"){
+    for(let i = 0; i < questionsPerPage; i++){
+      questions.push(pickFrom(pool));
+    }
+  } else if(pattern === "threeeach"){
+    const poolArray = Array.from(pool);
+    for(let repeat = 0; repeat < 3; repeat++){
+      for(let i = 0; i < questionsPerPage / 3; i++){
+        questions.push(poolArray[i % poolArray.length]);
+      }
+    }
+  } else if(pattern === "oncerepeat"){
+    const poolArray = Array.from(pool);
+    for(let repeat = 0; repeat < 2; repeat++){
+      for(let i = 0; i < questionsPerPage / 2; i++){
+        questions.push(poolArray[i % poolArray.length]);
+      }
+    }
+  }
+  
+  return questions.slice(0, questionsPerPage);
+}
+
+function generate(){
+  let pool = getPool();
+  if(pool.length === 0){
+    alert("Select at least one fact.");
+    return;
+  }
+
+  if(mode === "practice"){
+    generateWorksheets(pool);
+    return;
+  }
+
+  generateFlashcards(pool);
+}
+
+function generateWorksheets(pool){
+  let pagesHtml = "";
+  const levelsLine = escapeHtml(selectedLevelsLine());
+  const rowsPerCol = Math.floor(questionsPerPage / 3);
+
+  for(let p=0;p<pageCount;p++){
+    const pageQuestions = generateQuestions(pool);
+    
+    let cols = "";
+
+    for(let c=0;c<3;c++){
+      let col = "";
+      for(let r=0;r<rowsPerCol;r++){
+        const idx = c * rowsPerCol + r;
+        const q = pageQuestions[idx];
+        const qObj = fmtQuestion(q);
+        const line = qObj.needsLine ? "<span class='ans'></span>" : "";
+        col += "<div class='q'>" + escapeHtml(qObj.text) + line + "</div>";
+      }
+      cols += "<div class='col'>" + col + "</div>";
+    }
+
+    const title = "Multiplication Facts Practice";
+
+    pagesHtml += `
+  <div class="printPage">
+
+    <div class="printHeader">
+      <div class="worksheetTitle">${escapeHtml(title)}</div>
+      <div class="worksheetLevels">${levelsLine}</div>
+      <div class="nameDateRow">
+        <span class="label">Name</span><span class="line"></span>
+        <span class="gap"></span>
+        <span class="label">Date</span><span class="line"></span>
+      </div>
+    </div>
+
+    <div class="centerFrame">
+      <div class="worksheet">
+        <div class="cols">${cols}</div>
+      </div>
+    </div>
+
+  </div>
+`;
+  }
+
+  openPrintWindow(pagesHtml);
+}
+
+function generateFlashcards(pool){
+  function makeSetOfTen(){
+    const ten = [];
+    for(let i=0;i<10;i++) ten.push(pickFrom(pool));
+    return ten;
+  }
+
+  function chunkIntoRows(cards){
+    const rows = [];
+    for(let r=0;r<5;r++) rows.push([cards[r*2], cards[r*2+1]]);
+    return rows;
+  }
+
+  function fmtFront(item){
+    return item.a + " × " + item.b;
+  }
+
+  let pagesHtml = "";
+
+  for(let p=0;p<pageCount;p++){
+    const cards = makeSetOfTen();
+    const rows = chunkIntoRows(cards);
+
+    let fronts = "";
+    for(const row of rows){
+      fronts += "<div class='card'>" + escapeHtml(fmtFront(row[0])) + "</div>";
+      fronts += "<div class='card'>" + escapeHtml(fmtFront(row[1])) + "</div>";
+    }
+
+    let backs = "";
+    for(const row of rows){
+      const leftAns = valAnswer(row[0]);
+      const rightAns = valAnswer(row[1]);
+      backs += "<div class='card'>" + escapeHtml(String(rightAns)) + "</div>";
+      backs += "<div class='card'>" + escapeHtml(String(leftAns)) + "</div>";
+    }
+
+    pagesHtml += `
+      <div class="printPage">
+        <div class="centerFrame">
+          <div class="cardsGrid">${fronts}</div>
+        </div>
+      </div>
+      <div class="printPage">
+        <div class="centerFrame">
+          <div class="cardsGrid">${backs}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  openPrintWindow(pagesHtml);
+}
+
+function openPrintWindow(pagesHtml){
+  const win = window.open("print.html", "_blank");
+  if(!win || !win.document){
+    alert("Your browser blocked the new window. Allow popups for this page, then try again.");
+    return;
+  }
+
+  const printStyles = `
+    @page{ margin: 30px; }
+    html, body{ height: 100%; }
+    body{ font-family: Arial, sans-serif; margin: 0; color:#111; background:#fff; }
+
+    .noPrint{
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 9999;
+    }
+
+    .printBtn{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 12px;
+      border:1px solid #777;
+      background:#fff;
+      cursor:pointer;
+      border-radius:10px;
+      font-size:14px;
+    }
+
+    .printIcon{ width:18px; height:18px; display:inline-block; }
+
+    .printPage{
+      page-break-after: always;
+      min-height: calc(11in - 60px);
+      padding-top: 0;
+      display:flex;
+      flex-direction: column;
+      align-items:center;
+      justify-content:flex-start;
+      box-sizing:border-box;
+    }
+
+    .printHeader{
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+      padding-bottom: 12px;
+    }
+
+    .centerFrame{
+      width:100%;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      box-sizing:border-box;
+    }
+
+    .worksheet{
+      width: 860px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    .worksheetTitle{
+      font-weight:700;
+      font-size:18px;
+      text-align:center;
+      margin-bottom: 4px;
+      margin-top: 0;
+    }
+
+    .worksheetLevels{
+      font-size:12px;
+      text-align:center;
+      margin-bottom: 10px;
+      margin-top: 0;
+      width: 860px;
+    }
+
+    .nameDateRow{
+      width: 860px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:center;
+      font-size:13px;
+      margin-bottom: 14px;
+      margin-top: 0;
+    }
+
+    .nameDateRow .label{ margin-right: 10px; white-space:nowrap; font-size: 13px; }
+    .nameDateRow .line{
+      display:inline-block;
+      width: 200px;
+      border-bottom: 2px solid #111;
+      height: 14px;
+    }
+    .nameDateRow .gap{ display:inline-block; width: 30px; }
+
+    .cols{
+      display:grid;
+      grid-template-columns: repeat(3, auto);
+      column-gap: 70px;
+      justify-content:center;
+    }
+
+    .col{ display:flex; flex-direction:column; }
+
+    .q{
+      font-size: 22px;
+      line-height:2.6;
+      padding:0;
+      white-space:nowrap;
+    }
+
+    .ans{
+      display:inline-block;
+      width:70px;
+      border-bottom:2px solid #111;
+      margin-left:14px;
+      vertical-align:baseline;
+    }
+
+    .cardsGrid{
+      width: 820px;
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(5, auto);
+      gap: 30px;
+    }
+
+    .card{
+      border:2px solid #111;
+      border-radius:10px;
+      height:130px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:48px;
+      font-weight:700;
+      line-height:1;
+    }
+
+    @media print{
+      .noPrint{display:none;}
+      .printPage{
+        height:auto;
+        min-height: calc(11in - 60px);
+      }
+    }
+  `;
+
+  win.document.open();
+  win.document.write(`
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title></title>
+<style>${printStyles}</style>
+</head>
+<body>
+  <div class="noPrint">
+    <button class="printBtn" onclick="window.print()">
+      <svg class="printIcon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 9V3h12v6H6zm10-2V5H8v2h8zm4 4a3 3 0 0 1 3 3v5h-5v2H6v-2H1v-5a3 3 0 0 1 3-3h16zm-4 10v-5H8v5h8zm2-7a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"></path>
+      </svg>
+      Print
+    </button>
+  </div>
+  ${pagesHtml}
+</body>
+</html>`);
+  win.document.close();
+}
+
+buildMultiplicationTable();
+updateHint();
+refreshSelections();
+</script>
+
+</body>
+</html>
