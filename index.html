@@ -128,6 +128,8 @@
     border-radius:8px;
     width: 320px;
     box-sizing:border-box;
+    max-height: 600px;
+    overflow-y: auto;
   }
 
   .levelsTitle{
@@ -141,6 +143,7 @@
     margin-top:12px;
     margin-bottom:6px;
     font-size:13px;
+    display: none;
   }
 
   .levelRow{
@@ -155,6 +158,25 @@
     width: 16px;
     height: 16px;
     margin-top: 2px;
+  }
+
+  .dropdownRow{
+    margin: 8px 0;
+    font-size:13px;
+  }
+
+  .dropdownRow select{
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #777;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #fff;
+    cursor: pointer;
+  }
+
+  .dropdownRow select option{
+    padding: 4px 8px;
   }
 
   .buttonRow{
@@ -279,6 +301,18 @@
     font-size:14px;
     cursor:pointer;
     border-radius:10px;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .generateBtnPdf{
+    background:#0066cc;
+    color:#fff;
+    border:none;
+    padding:10px 18px;
+    font-size:14px;
+    cursor:pointer;
+    border-radius:10px;
   }
 
   .hint{
@@ -327,6 +361,7 @@ Select multiplication facts, then generate printable practice sheets or flashcar
   <div class="modeRow">
     <button class="modeBtn active" type="button" id="modePractice" onclick="setMode('practice')">Practice sheet</button>
     <button class="modeBtn" type="button" id="modeFlash" onclick="setMode('flashcards')">Flashcards with answer backs</button>
+    <button class="modeBtn" type="button" id="modeGrid" onclick="setMode('grid')">Multiplication grid</button>
   </div>
 
   <div class="qTypeRow">
@@ -366,7 +401,9 @@ Select multiplication facts, then generate printable practice sheets or flashcar
     <div class="designCard">
       <div class="designCardTitle">Generate</div>
       <div class="generateWrap">
-        <button class="generateBtn" type="button" onclick="generate()">Generate</button>
+        <div>
+          <button class="generateBtn" type="button" onclick="generate()">Generate</button>
+        </div>
       </div>
       <div class="hint" id="hint"></div>
     </div>
@@ -381,7 +418,7 @@ Select multiplication facts, then generate printable practice sheets or flashcar
   </div>
 </div>
 
-<div class="section">
+<div class="section" id="selectionSection">
   <div class="selectLayout">
     <div class="gridPanel">
       <div class="buttonRow">
@@ -400,24 +437,39 @@ Select multiplication facts, then generate printable practice sheets or flashcar
     <div class="levelsBox">
       <div class="levelsTitle">Quick Select Levels</div>
 
-      <div class="levelsSubtitle">Skip Counting</div>
-      <label class="levelRow"><input type="checkbox" id="lvl1" onchange="toggleLevel('skip2', this.checked)"><span>Skip Counting by 2s</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl2" onchange="toggleLevel('skip3', this.checked)"><span>Skip Counting by 3s</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl3" onchange="toggleLevel('skip4', this.checked)"><span>Skip Counting by 4s</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl4" onchange="toggleLevel('skip5', this.checked)"><span>Skip Counting by 5s</span></label>
+      <div class="dropdownRow">
+        <select id="groupSizeSelect" onchange="handleGroupSizeChange()">
+          <option value="">Group Size...</option>
+          <option value="skip2">2</option>
+          <option value="skip3">3</option>
+          <option value="skip4">4</option>
+          <option value="skip5">5</option>
+          <option value="skip6">6</option>
+          <option value="skip7">7</option>
+          <option value="skip8">8</option>
+          <option value="skip9">9</option>
+          <option value="skip10">10</option>
+          <option value="skip11">11</option>
+          <option value="skip12">12</option>
+        </select>
+      </div>
 
-      <div class="levelsSubtitle">Times Tables</div>
-      <label class="levelRow"><input type="checkbox" id="lvl5" onchange="toggleLevel('times2', this.checked)"><span>2 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl6" onchange="toggleLevel('times3', this.checked)"><span>3 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl7" onchange="toggleLevel('times4', this.checked)"><span>4 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl8" onchange="toggleLevel('times5', this.checked)"><span>5 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl9" onchange="toggleLevel('times6', this.checked)"><span>6 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl10" onchange="toggleLevel('times7', this.checked)"><span>7 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl11" onchange="toggleLevel('times8', this.checked)"><span>8 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl12" onchange="toggleLevel('times9', this.checked)"><span>9 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl13" onchange="toggleLevel('times10', this.checked)"><span>10 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl14" onchange="toggleLevel('times11', this.checked)"><span>11 Times Table</span></label>
-      <label class="levelRow"><input type="checkbox" id="lvl15" onchange="toggleLevel('times12', this.checked)"><span>12 Times Table</span></label>
+      <div class="dropdownRow">
+        <select id="numGroupsSelect" onchange="handleNumGroupsChange()">
+          <option value="">Number of Groups...</option>
+          <option value="times2">2</option>
+          <option value="times3">3</option>
+          <option value="times4">4</option>
+          <option value="times5">5</option>
+          <option value="times6">6</option>
+          <option value="times7">7</option>
+          <option value="times8">8</option>
+          <option value="times9">9</option>
+          <option value="times10">10</option>
+          <option value="times11">11</option>
+          <option value="times12">12</option>
+        </select>
+      </div>
 
       <div class="levelsSubtitle">Mixed Levels</div>
       <label class="levelRow"><input type="checkbox" id="lvl16" onchange="toggleLevel('mixed2to5', this.checked)"><span>All Facts 2-5</span></label>
@@ -433,6 +485,8 @@ Select multiplication facts, then generate printable practice sheets or flashcar
 </div>
 
 </div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
 <script>
 const MAX_FACTOR = 12;
@@ -453,22 +507,29 @@ const activeLevels = new Set();
 const mulCells = {};
 
 const LEVEL_NAMES = {
-  "skip2":"Skip Counting by 2s",
-  "skip3":"Skip Counting by 3s",
-  "skip4":"Skip Counting by 4s",
-  "skip5":"Skip Counting by 5s",
+  "skip2":"Group Size 2",
+  "skip3":"Group Size 3",
+  "skip4":"Group Size 4",
+  "skip5":"Group Size 5",
+  "skip6":"Group Size 6",
+  "skip7":"Group Size 7",
+  "skip8":"Group Size 8",
+  "skip9":"Group Size 9",
+  "skip10":"Group Size 10",
+  "skip11":"Group Size 11",
+  "skip12":"Group Size 12",
 
-  "times2":"2 Times Table",
-  "times3":"3 Times Table",
-  "times4":"4 Times Table",
-  "times5":"5 Times Table",
-  "times6":"6 Times Table",
-  "times7":"7 Times Table",
-  "times8":"8 Times Table",
-  "times9":"9 Times Table",
-  "times10":"10 Times Table",
-  "times11":"11 Times Table",
-  "times12":"12 Times Table",
+  "times2":"Number of Groups 2",
+  "times3":"Number of Groups 3",
+  "times4":"Number of Groups 4",
+  "times5":"Number of Groups 5",
+  "times6":"Number of Groups 6",
+  "times7":"Number of Groups 7",
+  "times8":"Number of Groups 8",
+  "times9":"Number of Groups 9",
+  "times10":"Number of Groups 10",
+  "times11":"Number of Groups 11",
+  "times12":"Number of Groups 12",
 
   "mixed2to5":"All Facts 2-5",
   "mixed2to10":"All Facts 2-10",
@@ -476,6 +537,7 @@ const LEVEL_NAMES = {
 };
 
 function k(a,b){ return a + "|" + b; }
+
 function parseKey(s){
   const p = s.split("|");
   return { a: parseInt(p[0],10), b: parseInt(p[1],10) };
@@ -495,7 +557,7 @@ function selectedLevelsLine(){
   const list = Array.from(activeLevels);
 
   list.sort((a,b)=>{
-    const order = ["skip2","skip3","skip4","skip5","times2","times3","times4","times5","times6","times7","times8","times9","times10","times11","times12","mixed2to5","mixed2to10","mixed2to12"];
+    const order = ["skip2","skip3","skip4","skip5","skip6","skip7","skip8","skip9","skip10","skip11","skip12","times2","times3","times4","times5","times6","times7","times8","times9","times10","times11","times12","mixed2to5","mixed2to10","mixed2to12"];
     const aIdx = order.indexOf(a);
     const bIdx = order.indexOf(b);
     return aIdx - bIdx;
@@ -552,6 +614,7 @@ function setMode(m){
   mode = m;
   document.getElementById("modePractice").classList.toggle("active", m === "practice");
   document.getElementById("modeFlash").classList.toggle("active", m === "flashcards");
+  document.getElementById("modeGrid").classList.toggle("active", m === "grid");
   updateHint();
 }
 
@@ -591,48 +654,120 @@ function setPattern(p){
                        btn.textContent.includes("One time") ? "oncerepeat" : "random";
     if(btnPattern === p) btn.classList.add("active");
   });
+  updateHint();
+}
+
+function handleGroupSizeChange(){
+  const select = document.getElementById("groupSizeSelect");
+  const value = select.value;
+  if(value){
+    toggleLevel(value, true);
+    select.value = "";
+  }
+}
+
+function handleNumGroupsChange(){
+  const select = document.getElementById("numGroupsSelect");
+  const value = select.value;
+  if(value){
+    toggleLevel(value, true);
+    select.value = "";
+  }
 }
 
 function updateHint(){
   if(mode === "practice"){
     const rowsPerCol = Math.floor(questionsPerPage / 3);
     hint.textContent = "Practice sheets include " + questionsPerPage + " questions per sheet arranged in 3 columns of " + rowsPerCol + ".";
-  }else{
-    hint.textContent = "Flashcards include 10 cards per sheet plus a matching answer back sheet.";
+  }else if(mode === "flashcards"){
+    hint.textContent = "Flashcards include 10 cards per sheet plus a matching answer back sheet. Each fact appears equally across all pages.";
+  }else if(mode === "grid"){
+    hint.textContent = "Print the complete multiplication grid with name and date fields at the top.";
   }
 }
 
 function levelFacts(level){
   const mul = [];
 
+  // Group Size - vertical columns (same column number, varying row numbers)
   if(level === "skip2"){
     for(let i=0;i<=12;i++){
-      mul.push([2, i]);
+      mul.push([i, 2]);
     }
     return { mul };
   }
 
   if(level === "skip3"){
     for(let i=0;i<=12;i++){
-      mul.push([3, i]);
+      mul.push([i, 3]);
     }
     return { mul };
   }
 
   if(level === "skip4"){
     for(let i=0;i<=12;i++){
-      mul.push([4, i]);
+      mul.push([i, 4]);
     }
     return { mul };
   }
 
   if(level === "skip5"){
     for(let i=0;i<=12;i++){
-      mul.push([5, i]);
+      mul.push([i, 5]);
     }
     return { mul };
   }
 
+  if(level === "skip6"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 6]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip7"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 7]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip8"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 8]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip9"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 9]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip10"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 10]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip11"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 11]);
+    }
+    return { mul };
+  }
+
+  if(level === "skip12"){
+    for(let i=0;i<=12;i++){
+      mul.push([i, 12]);
+    }
+    return { mul };
+  }
+
+  // Number of Groups - horizontal rows (same row number, varying column numbers)
   if(level === "times2"){
     for(let i=0;i<=MAX_FACTOR;i++){
       mul.push([2, i]);
@@ -785,9 +920,10 @@ function clearAll(){
   manualMul.clear();
   activeLevels.clear();
 
+  document.getElementById("groupSizeSelect").value = "";
+  document.getElementById("numGroupsSelect").value = "";
+
   [
-    "lvl1","lvl2","lvl3","lvl4",
-    "lvl5","lvl6","lvl7","lvl8","lvl9","lvl10","lvl11","lvl12","lvl13","lvl14","lvl15",
     "lvl16","lvl17","lvl18"
   ].forEach(id=>{
     const el = document.getElementById(id);
@@ -813,6 +949,17 @@ function getPool(){
 
 function pickFrom(pool){
   return pool[Math.floor(Math.random() * pool.length)];
+}
+
+function shuffleCopy(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = a[i];
+    a[i] = a[j];
+    a[j] = tmp;
+  }
+  return a;
 }
 
 function valAnswer(item){
@@ -860,7 +1007,37 @@ function generateQuestions(pool){
   return questions.slice(0, questionsPerPage);
 }
 
+function generateFlashcardsWithEqualDistribution(pool){
+  const cardsPerPage = 10;
+  const totalCards = pageCount * cardsPerPage;
+  const poolArray = Array.from(pool);
+  const poolSize = poolArray.length;
+
+  if(poolSize === 0) return [];
+
+  // Calculate how many times each fact should appear
+  const timesPerFact = Math.floor(totalCards / poolSize);
+  const remainder = totalCards % poolSize;
+
+  // Build the full card list with equal distribution
+  const allCards = [];
+  for(let i = 0; i < poolSize; i++){
+    const count = i < remainder ? timesPerFact + 1 : timesPerFact;
+    for(let j = 0; j < count; j++){
+      allCards.push(poolArray[i]);
+    }
+  }
+
+  // Shuffle all cards
+  return shuffleCopy(allCards);
+}
+
 function generate(){
+  if(mode === "grid"){
+    generateGridPrintable();
+    return;
+  }
+
   let pool = getPool();
   if(pool.length === 0){
     alert("Select at least one fact.");
@@ -873,6 +1050,67 @@ function generate(){
   }
 
   generateFlashcards(pool);
+}
+
+function generateGridPrintable(){
+  // Create the grid HTML with expressions (not products)
+  let gridHtml = '<table style="border-collapse: separate; border-spacing: 6px 4px; margin: 0 auto; font-family: Arial, sans-serif;">';
+  
+  // Header row
+  gridHtml += '<tr>';
+  gridHtml += '<th style="background:#000; color:#fff; border-radius:2px; font-weight:700; font-size:14px; line-height:32px; user-select:none; width:50px; height:32px; padding:0;"></th>';
+  for(let c = 0; c <= MAX_FACTOR; c++){
+    gridHtml += `<th style="background:#000; color:#fff; border-radius:2px; font-weight:700; font-size:14px; line-height:32px; user-select:none; width:70px; height:32px; padding:0;">${c}</th>`;
+  }
+  gridHtml += '</tr>';
+
+  // Data rows - show expressions like "0 × 0", "1 × 0", etc.
+  for(let r = 0; r <= MAX_FACTOR; r++){
+    gridHtml += '<tr>';
+    gridHtml += `<th style="background:#000; color:#fff; border-radius:2px; font-weight:700; font-size:14px; line-height:32px; user-select:none; width:50px; height:32px; padding:0;">${r}</th>`;
+    
+    for(let c = 0; c <= MAX_FACTOR; c++){
+      gridHtml += `<td style="border:1px solid #cfcfcf; border-radius:2px; font-size:25px; line-height:32px; text-align:center; vertical-align:middle; width:70px; height:32px; background:#fff; padding:0;">${r} × ${c}</td>`;
+    }
+    gridHtml += '</tr>';
+  }
+  
+  gridHtml += '</table>';
+
+  // Create container for PDF
+  const container = document.createElement('div');
+  container.style.padding = '40px 30px 30px 30px';
+  container.style.backgroundColor = '#fff';
+  container.style.fontFamily = 'Arial, sans-serif';
+  container.innerHTML = `
+    <div style="text-align: center; margin-bottom: 20px;">
+      <h2 style="margin: 0 0 20px 0; font-size: 24px; font-weight: 700;">Multiplication Grid (0-12)</h2>
+      
+      <div style="display: flex; justify-content: center; gap: 60px; margin-bottom: 30px; font-size: 14px;">
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span>Name:</span>
+          <div style="width: 150px; border-bottom: 2px solid #111; height: 20px; display: flex; align-items: flex-end;"></div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center;">
+          <span>Date:</span>
+          <div style="width: 150px; border-bottom: 2px solid #111; height: 20px; display: flex; align-items: flex-end;"></div>
+        </div>
+      </div>
+    </div>
+    ${gridHtml}
+  `;
+
+  // PDF options
+  const opt = {
+    margin: 10,
+    filename: 'multiplication-grid.pdf',
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+  };
+
+  // Generate PDF
+  html2pdf().set(opt).from(container).save();
 }
 
 function generateWorksheets(pool){
@@ -926,12 +1164,6 @@ function generateWorksheets(pool){
 }
 
 function generateFlashcards(pool){
-  function makeSetOfTen(){
-    const ten = [];
-    for(let i=0;i<10;i++) ten.push(pickFrom(pool));
-    return ten;
-  }
-
   function chunkIntoRows(cards){
     const rows = [];
     for(let r=0;r<5;r++) rows.push([cards[r*2], cards[r*2+1]]);
@@ -942,10 +1174,21 @@ function generateFlashcards(pool){
     return item.a + " × " + item.b;
   }
 
+  const allCards = generateFlashcardsWithEqualDistribution(pool);
+  const cardsPerPage = 10;
+
   let pagesHtml = "";
 
   for(let p=0;p<pageCount;p++){
-    const cards = makeSetOfTen();
+    const startIdx = p * cardsPerPage;
+    const endIdx = startIdx + cardsPerPage;
+    const cards = allCards.slice(startIdx, endIdx);
+
+    // If we have fewer cards than needed, fill with random picks
+    while(cards.length < cardsPerPage){
+      cards.push(pickFrom(pool));
+    }
+
     const rows = chunkIntoRows(cards);
 
     let fronts = "";
